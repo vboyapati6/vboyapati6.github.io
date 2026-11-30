@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vishnu Boyapati · Staff AI Security Engineer</title>
+<meta name="description" content="Staff AI Security Engineer. I build LLM agents that find and verify vulnerabilities, and the guardrails that keep enterprise AI safe.">
+<meta property="og:title" content="Vishnu Boyapati · Staff AI Security Engineer">
+<meta property="og:description" content="Agentic vulnerability discovery, LLM guardrails and AI gateways. Zero-days found in Linux; AI firewall shipped to Fortune 500 customers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0e14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230a0e14'/><path d='M32 10l18 7v13c0 12-8 21-18 24-10-3-18-12-18-24V17z' fill='none' stroke='%2334d399' stroke-width='4'/><text x='32' y='40' font-family='monospace' font-size='18' font-weight='700' fill='%2334d399' text-anchor='middle'>VB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e14;
+    --bg-2: #0f141c;
+    --card: #121923;
+    --line: #1f2a37;
+    --text: #e6edf3;
+    --muted: #8b98a8;
+    --accent: #34d399;
+    --accent-2: #60a5fa;
+    --warn: #fbbf24;
+    --red: #f87171;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans);
+    font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      linear-gradient(rgba(52,211,153,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(52,211,153,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 75%);
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+  .mono { font-family: var(--mono); }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(10,14,20,0.75); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--mono); font-weight: 700; color: var(--accent); letter-spacing: 0.5px; }
+  .logo span { color: var(--muted); font-weight: 400; }
+  .links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  .links a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding: 96px 0 72px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; border: 1px solid rgba(52,211,153,0.3); border-radius: 999px; background: rgba(52,211,153,0.06); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.06; letter-spacing: -1.5px; margin: 22px 0 20px; font-weight: 800; }
+  h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { color: var(--muted); font-size: 18px; max-width: 560px; margin: 0 0 32px; }
+  .lede b { color: var(--text); font-weight: 600; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); transition: transform .15s, border-color .15s, background .15s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #04130c; border-color: var(--accent); }
+  .btn.primary:hover { background: #4ade80; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* terminal */
+  .term { background: #0b1118; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6), 0 0 0 1px rgba(52,211,153,0.05); }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: #0d141d; }
+  .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a3441; }
+  .term-bar i:nth-child(1) { background: #f87171; } .term-bar i:nth-child(2) { background: #fbbf24; } .term-bar i:nth-child(3) { background: #34d399; }
+  .term-bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .term pre { margin: 0; padding: 20px; font-family: var(--mono); font-size: 13px; line-height: 1.75; color: #c9d4e0; min-height: 330px; white-space: pre-wrap; }
+  .c-cmt { color: #5c6b7c; } .c-ok { color: var(--accent); } .c-k { color: var(--accent-2); } .c-w { color: var(--warn); } .c-r { color: var(--red); }
+  .cursor { display: inline-block; width: 8px; height: 15px; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(6, 1fr); border: 1px solid var(--line); border-radius: 16px; background: rgba(18,25,35,0.6); overflow: hidden; }
+  .stat { padding: 26px 20px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .n { font-size: 30px; font-weight: 800; letter-spacing: -1px; color: var(--text); }
+  .stat .n small { font-size: 16px; color: var(--accent); font-weight: 700; }
+  .stat .l { font-size: 13px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+
+  /* sections */
+  section { padding: 96px 0 0; }
+  .kicker { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 1px; }
+  h2 { font-size: clamp(28px, 3.4vw, 38px); letter-spacing: -1px; margin: 10px 0 14px; line-height: 1.15; }
+  .sub { color: var(--muted); max-width: 640px; margin: 0 0 40px; }
+
+  /* work cards */
+  .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px; position: relative; overflow: hidden; transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: rgba(52,211,153,0.45); transform: translateY(-3px); }
+  .card.feature { grid-column: span 2; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; }
+  .card .tag { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .card h3 { font-size: 22px; margin: 8px 0 10px; letter-spacing: -0.3px; }
+  .card p { color: var(--muted); margin: 0 0 16px; }
+  .card ul { margin: 0; padding: 0; list-style: none; }
+  .card li { position: relative; padding-left: 22px; color: #c3cdd8; font-size: 15px; margin-bottom: 10px; }
+  .card li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .pill { font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 6px; background: rgba(96,165,250,0.08); color: #9cc4f5; border: 1px solid rgba(96,165,250,0.18); }
+
+  /* pipeline diagram */
+  .pipe { display: flex; flex-direction: column; gap: 10px; align-self: center; }
+  .step { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: #0d141d; font-size: 14px; }
+  .step b { font-family: var(--mono); color: var(--accent); font-size: 12px; min-width: 22px; }
+  .step span { color: var(--muted); font-size: 13px; margin-left: auto; text-align: right; }
+  .step.final { border-color: rgba(52,211,153,0.5); background: rgba(52,211,153,0.07); }
+
+  /* principles */
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pr { padding: 28px; border-top: 2px solid var(--accent); background: linear-gradient(180deg, rgba(52,211,153,0.06), transparent 60%); border-radius: 0 0 16px 16px; }
+  .pr .num { font-family: var(--mono); color: var(--accent); font-size: 13px; }
+  .pr h3 { margin: 8px 0 8px; font-size: 19px; }
+  .pr p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* timeline */
+  .tl { border-left: 1px solid var(--line); margin-left: 6px; }
+  .tl-item { position: relative; padding: 0 0 36px 32px; }
+  .tl-item::before { content: ""; position: absolute; left: -6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .tl-item.past::before { border-color: #3b4757; }
+  .tl-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .tl-head h3 { margin: 0; font-size: 18px; }
+  .tl-head .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .tl-item .org { color: var(--accent-2); font-size: 15px; margin: 2px 0 8px; }
+  .tl-item p { margin: 0; color: var(--muted); font-size: 15px; max-width: 760px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .sk { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .sk h4 { margin: 0 0 12px; font-size: 14px; font-family: var(--mono); color: var(--accent); font-weight: 500; }
+  .sk .pills { margin: 0; }
+
+  /* edu */
+  .edu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .edu .sk h3 { margin: 0 0 4px; font-size: 17px; }
+  .edu .sk p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* contact */
+  .contact { margin: 110px 0 0; padding: 56px; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(ellipse at top left, rgba(52,211,153,0.12), transparent 60%), var(--card); display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .contact h2 { margin: 0 0 8px; }
+  .contact p { margin: 0; color: var(--muted); max-width: 520px; }
+  footer { padding: 40px 0 48px; color: #5c6b7c; font-size: 13px; font-family: var(--mono); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .dot, .cursor { animation: none; }
+  }
+
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1fr; padding-top: 64px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat:nth-child(3) { border-right: 0; }
+    .stat:nth-child(-n+3) { border-bottom: 1px solid var(--line); }
+    .work, .principles, .skills, .edu { grid-template-columns: 1fr; }
+    .card.feature { grid-column: auto; grid-template-columns: 1fr; }
+    .links { display: none; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: 1px solid var(--line) !important; border-bottom: 1px solid var(--line); }
+    .stat:nth-child(2n) { border-right: 0 !important; }
+    .stat:nth-last-child(-n+2) { border-bottom: 0; }
+    .contact { padding: 32px 22px; }
+    .term pre { font-size: 12px; min-height: 300px; }
+    .card { padding: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">vishnu<span>.boyapati</span></a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Staff AI Security Engineer · San Jose, CA</div>
+      <h1>I build AI that <span class="grad">finds vulnerabilities</span>, and the guardrails that keep AI safe.</h1>
+      <p class="lede">I lead a 10-person team at <b>A10 Networks</b> building LLM agents that hunt and <b>verify</b> zero-days in real codebases. I also shipped the <b>AI firewall</b> that protects enterprise LLM traffic for Fortune 500 customers, at production latency.</p>
+      <div class="cta">
+        <a class="btn primary" href="Vishnu_Boyapati_Resume_2026.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>Resume
+        </a>
+        <a class="btn" href="https://linkedin.com/in/vishnuharsha" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>LinkedIn
+        </a>
+        <a class="btn" href="mailto:vboyapati6@gatech.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email
+        </a>
+      </div>
+    </div>
+
+    <div class="term" aria-label="Illustration of how a vulnerability finding gets verified">
+      <div class="term-bar"><i></i><i></i><i></i><span>harness — verify</span></div>
+      <pre id="term"></pre>
+    </div>
+  </header>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="n">10</div><div class="l">engineers led on agentic vuln discovery</div></div>
+    <div class="stat"><div class="n">Linux</div><div class="l">zero-days found and replay-verified, plus A10's ADC</div></div>
+    <div class="stat"><div class="n">97<small>%</small></div><div class="l">guardrail accuracy on public safety benchmarks</div></div>
+    <div class="stat"><div class="n">&lt;500<small>ms</small></div><div class="l">p99 latency, inline on every prompt</div></div>
+    <div class="stat"><div class="n">4<small>B</small></div><div class="l">param distilled guardrail, one GPU</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">languages validated: EN, JA, TR</div></div>
+  </div>
+
+  <section id="work">
+    <div class="kicker">// SELECTED WORK</div>
+    <h2>Offense and defense for AI systems</h2>
+    <p class="sub">I work on both sides: agents that break software, and infrastructure that stops AI from being broken.</p>
+
+    <div class="work">
+      <article class="card feature reveal">
+        <div>
+          <div class="tag">AGENTIC VULNERABILITY DISCOVERY · TECH LEAD</div>
+          <h3>LLM agents that find and prove zero-days</h3>
+          <p>A harness that works across languages and CWEs: coding agents explore sandboxed builds, and a finding is published only when it's independently reproduced. No "the model said so" findings.</p>
+          <ul>
+            <li>Found zero-day vulnerabilities in Linux and A10's large ADC codebase</li>
+            <li>MCTS-guided hypothesis search with persistent memory across agent handoffs</li>
+            <li>Cross-language tree-sitter reachability, replacing a C/C++-only Joern pipeline</li>
+            <li>Offline, network-isolated sandboxes on gVisor with ASan builds and run budgets</li>
+          </ul>
+          <div class="pills"><span class="pill">LLM agents</span><span class="pill">MCTS / UCT</span><span class="pill">tree-sitter</span><span class="pill">gVisor</span><span class="pill">CyberGym</span></div>
+        </div>
+        <div class="pipe" aria-label="Verification pipeline">
+          <div class="step"><b>01</b>Certify build &amp; map reachable code<span>tree-sitter</span></div>
+          <div class="step"><b>02</b>Rank vulnerability hypotheses<span>MCTS / UCT</span></div>
+          <div class="step"><b>03</b>Agents write PoCs in sandbox<span>gVisor, offline</span></div>
+          <div class="step"><b>04</b>Replay twice vs benign control<span>real effect only</span></div>
+          <div class="step"><b>05</b>Repro on vulnerable, not on fixed<span>differential</span></div>
+          <div class="step final"><b>✓</b>Publish verified finding<span>with receipts</span></div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="tag">AI FIREWALL · SHIPPED</div>
+        <h3>Guardrails at production latency</h3>
+        <p>An inline firewall that inspects every prompt and response for injection, jailbreaks, toxicity and policy violations. It ships on A10 ADC appliances and Troj.</p>
+        <ul>
+          <li>97% accuracy on BeaverTails, ToxicChat and jailbreak suites</li>
+          <li>Distilled to a 4B Qwen3 model (GKD) at teacher-level accuracy</li>
+          <li>vLLM serving: sub-500 ms p99, ~35 ms TTFT, 98% prefix-cache hits</li>
+        </ul>
+        <div class="pills"><span class="pill">Distillation</span><span class="pill">vLLM</span><span class="pill">LlamaGuard</span><span class="pill">DeBERTa</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="tag">AI GATEWAY · MCP / A2A</div>
+        <h3>Securing agent traffic</h3>
+        <p>A multi-provider AI gateway and smart router, extended to secure agents talking over MCP and A2A.</p>
+        <ul>
+          <li>Entra JWT / On-Behalf-Of identity for agents</li>
+          <li>~100 µs inline policy, data-taint tracking, Purview/DLP rules</li>
+          <li>Go/Envoy smart router sends easy prompts to models up to ~15× cheaper</li>
+        </ul>
+        <div class="pills"><span class="pill">Envoy</span><span class="pill">Go · gRPC</span><span class="pill">MCP</span><span class="pill">A2A</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="tag">RED-TEAMING</div>
+        <h3>Automated adversarial testing</h3>
+        <p>Generates adversarial prompts, scores them against industry frameworks, and tracks every model on a vulnerability leaderboard.</p>
+        <ul>
+          <li>Mapped to OWASP LLM Top 10, MITRE ATLAS and NIST AI RMF</li>
+          <li>Covers 5 OWASP LLM risk categories</li>
+        </ul>
+        <div class="pills"><span class="pill">OWASP LLM</span><span class="pill">MITRE ATLAS</span><span class="pill">NIST AI RMF</span></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="tag">SAFETY &amp; PRIVACY MODELS</div>
+        <h3>Classifiers that earn their keep</h3>
+        <p>Fine-tuned safety and privacy models that run before data leaves the tenant.</p>
+        <ul>
+          <li>LoRA-tuned LlamaGuard: +11% safety-verdict accuracy, 40% less training time</li>
+          <li>DeBERTa toxicity scoring: +15% accuracy</li>
+          <li>PII detection and redaction for names, secrets, financial and health IDs</li>
+        </ul>
+        <div class="pills"><span class="pill">LoRA</span><span class="pill">GRPO / DPO</span><span class="pill">PII</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="kicker">// HOW I THINK ABOUT AI SECURITY</div>
+    <h2>Three principles I build by</h2>
+    <p class="sub">The short version of what I'd bring to your team.</p>
+    <div class="principles">
+      <div class="pr reveal"><div class="num">01</div><h3>Evidence over claims</h3><p>A model saying "this is vulnerable" is a hypothesis. A PoC that reproduces on the vulnerable build and not on the fixed one is a finding. I design systems that only ship the second kind.</p></div>
+      <div class="pr reveal"><div class="num">02</div><h3>Constrain capabilities, don't just filter text</h3><p>Prompt injection won't be fully filtered away. Identity, least-privilege tools, taint tracking and approvals limit the blast radius when a filter misses.</p></div>
+      <div class="pr reveal"><div class="num">03</div><h3>Security has to run at production speed</h3><p>A guardrail nobody can afford to turn on protects nothing. Distillation, caching and batching are security work when they make protection the default.</p></div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="kicker">// EXPERIENCE</div>
+    <h2>Seven years across ML and security</h2>
+    <p class="sub">From kernel networking and hardware security to frontier AI security.</p>
+    <div class="tl">
+      <div class="tl-item reveal">
+        <div class="tl-head"><h3>Staff GenAI Engineer, Security Generative AI</h3><span class="when">2023 — now</span></div>
+        <div class="org">A10 Networks · San Jose, CA</div>
+        <p>Tech lead of the agentic vulnerability-discovery platform (team of 10). Built and shipped the AI firewall, AI gateway, smart router and MCP/A2A security; integrated the firewall into Troj after A10's acquisition.</p>
+      </div>
+      <div class="tl-item past reveal">
+        <div class="tl-head"><h3>Graduate Research Assistant, DARPA / Lockheed Martin</h3><span class="when">2022 — 2023</span></div>
+        <div class="org">Georgia Institute of Technology</div>
+        <p>Built a custom RISC-V core for hardware processor-trace malware detection and an SRAM PUF for tamper-resistant updates. Co-authored an IEEE paper on PUF-based two-factor authentication.</p>
+      </div>
+      <div class="tl-item past reveal">
+        <div class="tl-head"><h3>Network Security Intern</h3><span class="when">2022</span></div>
+        <div class="org">A10 Networks</div>
+        <p>Designed DDoS mitigation using L3/L4 deny sessions that cut CPU spikes during attacks while preserving legitimate traffic.</p>
+      </div>
+      <div class="tl-item past reveal">
+        <div class="tl-head"><h3>Systems Engineer</h3><span class="when">2018 — 2021</span></div>
+        <div class="org">Cisco Systems · Bangalore</div>
+        <p>Integrated kernel-stack IPsec across the access-router line, removing a class of kernel crashes. Moved golden FPGA images to signed, secure binaries.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="kicker">// TOOLKIT</div>
+    <h2>What I work with</h2>
+    <p class="sub">From program analysis to model training to the infrastructure that serves it.</p>
+    <div class="skills">
+      <div class="sk reveal"><h4>ai_security</h4><div class="pills"><span class="pill">Agentic vuln discovery</span><span class="pill">LLM red-teaming</span><span class="pill">Prompt-injection defense</span><span class="pill">Guardrails</span><span class="pill">MCP / A2A security</span><span class="pill">PII / DLP</span></div></div>
+      <div class="sk reveal"><h4>agents_and_analysis</h4><div class="pills"><span class="pill">Agent harnesses</span><span class="pill">MCTS / UCT</span><span class="pill">tree-sitter</span><span class="pill">Joern</span><span class="pill">CodeQL</span><span class="pill">ASan</span></div></div>
+      <div class="sk reveal"><h4>model_training</h4><div class="pills"><span class="pill">GKD distillation</span><span class="pill">LoRA / QLoRA</span><span class="pill">GRPO / DPO / PPO</span><span class="pill">PyTorch</span><span class="pill">HF TRL / PEFT</span></div></div>
+      <div class="sk reveal"><h4>inference</h4><div class="pills"><span class="pill">vLLM</span><span class="pill">TGI</span><span class="pill">TensorRT</span><span class="pill">Triton</span><span class="pill">INT8 / FP8</span><span class="pill">KV / prefix cache</span></div></div>
+      <div class="sk reveal"><h4>infrastructure</h4><div class="pills"><span class="pill">Envoy AI Gateway</span><span class="pill">gRPC ExtProc</span><span class="pill">Kubernetes</span><span class="pill">Terraform</span><span class="pill">AWS / Azure / GCP</span></div></div>
+      <div class="sk reveal"><h4>languages</h4><div class="pills"><span class="pill">Python</span><span class="pill">Go</span><span class="pill">C / C++</span><span class="pill">Scala</span><span class="pill">Java</span><span class="pill">Bash</span></div></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="kicker">// EDUCATION</div>
+    <h2>Foundations</h2>
+    <p class="sub">Security and electrical engineering, from hardware up.</p>
+    <div class="edu">
+      <div class="sk reveal"><h3>M.S. Cybersecurity</h3><p>Georgia Institute of Technology · GPA 4.0 / 4.0</p></div>
+      <div class="sk reveal"><h3>B.Tech + M.Tech, Electrical Engineering</h3><p>IIT Madras · Integrated Dual Degree</p></div>
+      <div class="sk reveal"><h3>IEEE publication</h3><p>"PUF-Based Two-Factor Authentication Protocol" (2022)</p></div>
+    </div>
+  </section>
+
+  <div class="contact reveal" id="contact">
+    <div>
+      <h2>Let's talk AI security.</h2>
+      <p>I'm open to Staff and Principal roles in AI security, AI-for-offensive-security, and safeguards. Happy to compare notes on agents, guardrails or MCP security.</p>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="mailto:vboyapati6@gatech.edu">Get in touch</a>
+      <a class="btn" href="https://linkedin.com/in/vishnuharsha" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 Vishnu Boyapati</span>
+    <span>built by hand · no trackers</span>
+  </footer>
+</main>
+
+<script>
+  // Typed terminal: an illustration of the verification flow, not real output.
+  const lines = [
+    ['c-cmt', '# how a finding earns the right to ship'],
+    ['', '$ harness run --target &lt;repo&gt; --cwe CWE-787'],
+    ['', '<span class="c-k">[analyze]</span>  build certified · reachable sinks: 214'],
+    ['', '<span class="c-k">[search]</span>   hypothesis #142  prior=0.61  UCT=1.84'],
+    ['', '<span class="c-k">[agent]</span>    PoC drafted in sandbox (offline, gVisor)'],
+    ['', '<span class="c-w">[verify]</span>   replay 1/2 ......... <span class="c-ok">effect observed</span>'],
+    ['', '<span class="c-w">[verify]</span>   replay 2/2 ......... <span class="c-ok">effect observed</span>'],
+    ['', '<span class="c-w">[verify]</span>   benign control ..... <span class="c-ok">clean</span>'],
+    ['', '<span class="c-w">[verify]</span>   fixed build ........ <span class="c-ok">no repro</span>'],
+    ['', '<span class="c-r">[reject]</span>   crash-only claims .. <span class="c-cmt">3 discarded</span>'],
+    ['c-ok', '✓ VERIFIED  receipt sealed · publishing finding'],
+  ];
+  const el = document.getElementById('term');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const render = (n) => lines.slice(0, n).map(([c, t]) => c ? `<span class="${c}">${t}</span>` : t).join('\n');
+  if (reduce) { el.innerHTML = render(lines.length); }
+  else {
+    let i = 0;
+    const tick = () => {
+      el.innerHTML = render(i) + '\n<span class="cursor"></span>';
+      i++;
+      if (i <= lines.length) setTimeout(tick, i === 1 ? 500 : 420);
+      else setTimeout(() => { i = 0; tick(); }, 5000);
+    };
+    tick();
+  }
+
+  const io = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+</script>
+</body>
+</html>
