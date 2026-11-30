@@ -45,7 +45,7 @@
   .nav .cv:hover { background: var(--accent); color: #fff; }
 
   /* hero */
-  .hero { padding: 88px 0 64px; }
+  .hero { padding-top: 88px; padding-bottom: 64px; }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); margin: 0 0 18px; }
   .hero h1 { font-family: var(--serif); font-weight: 600; font-size: 52px; line-height: 1.08; letter-spacing: -0.8px; margin: 0 0 22px; }
   .lede { font-size: 20px; line-height: 1.6; color: var(--body); max-width: 760px; margin: 0 0 18px; }
@@ -60,7 +60,7 @@
   .highlights { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
   .hl { padding: 26px 18px 24px 0; }
   .hl + .hl { padding-left: 18px; border-left: 1px solid var(--rule); }
-  .hl .v { font-family: var(--serif); font-size: 30px; font-weight: 600; color: var(--text); line-height: 1.1; }
+  .hl .v { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--text); line-height: 1.1; }
   .hl .k { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
 
   /* sections */
@@ -129,7 +129,7 @@
   }
   @media (max-width: 600px) {
     .wrap { padding: 0 20px; }
-    .hero { padding: 56px 0 44px; }
+    .hero { padding-top: 56px; padding-bottom: 44px; }
     .hero h1 { font-size: 38px; }
     .lede { font-size: 18px; }
     section { padding: 64px 0; }
@@ -162,8 +162,8 @@
 <main>
   <div class="wrap hero">
     <p class="eyebrow">Staff AI Security Engineer · A10 Networks</p>
-    <h1>Securing AI systems end to end,<br>and using AI to find what's broken.</h1>
-    <p class="lede">I work across the full AI security stack: LLM agents that <strong>detect</strong> real vulnerabilities, guardrails that <strong>protect</strong> enterprise AI traffic, the <strong>fine-tuning, RL and distillation</strong> that make those guardrails accurate in many languages, and the <strong>inference</strong> engineering that runs them at production scale.</p>
+    <h1>Building the guardrails, gateways<br>and models that keep enterprise AI secure.</h1>
+    <p class="lede">I work across the full AI stack: the <strong>AI firewall</strong> that protects enterprise LLM traffic, the <strong>fine-tuning, RL and distillation</strong> that make its guardrails accurate in many languages, the <strong>inference</strong> engineering that runs them at production scale, the <strong>gateway</strong> that secures agents over MCP and A2A, and <strong>LLM agents</strong> that detect real vulnerabilities.</p>
     <p class="meta">San Jose, California · 7+ years in ML and security · M.S. Cybersecurity, Georgia Tech · IIT Madras</p>
     <div class="actions">
       <a class="btn solid" href="Vishnu_Boyapati_Resume_2026.pdf">Download résumé</a>
@@ -174,12 +174,12 @@
 
   <div class="wrap">
     <div class="highlights">
-      <div class="hl"><div class="v">10</div><div class="k">engineers led on agentic vulnerability discovery</div></div>
-      <div class="hl"><div class="v">Zero-days</div><div class="k">found and verified in Linux and A10 ADC</div></div>
-      <div class="hl"><div class="v">97%</div><div class="k">guardrail accuracy on public safety benchmarks</div></div>
-      <div class="hl"><div class="v">&lt;500 ms</div><div class="k">p99 latency, inline on every prompt</div></div>
-      <div class="hl"><div class="v">4B</div><div class="k">parameter guardrail distilled to one GPU</div></div>
-      <div class="hl"><div class="v">3 languages</div><div class="k">guardrails trained and validated: EN, JA, TR</div></div>
+      <div class="hl"><div class="v">AI Safety</div><div class="k">Guardrails for injection, jailbreaks, toxicity and PII</div></div>
+      <div class="hl"><div class="v">Model Training</div><div class="k">Fine-tuning, RL (GRPO, DPO, PPO) and distillation</div></div>
+      <div class="hl"><div class="v">LLM Inference</div><div class="k">vLLM serving, caching, batching, quantization</div></div>
+      <div class="hl"><div class="v">AI Gateways</div><div class="k">Multi-provider routing, metering and policy</div></div>
+      <div class="hl"><div class="v">Agentic AI</div><div class="k">Agent harnesses, MCP and A2A security</div></div>
+      <div class="hl"><div class="v">AI for Security</div><div class="k">LLM agents that find and verify vulnerabilities</div></div>
     </div>
   </div>
 
@@ -194,16 +194,6 @@
       </div>
 
       <div class="grid">
-        <div class="cap">
-          <div class="tag">Detect</div>
-          <h3>AI-driven vulnerability discovery</h3>
-          <p>LLM coding agents that find, prove and verify vulnerabilities in large codebases.</p>
-          <ul class="ticks">
-            <li>Zero-days found in Linux and A10's ADC codebase</li>
-            <li>MCTS-guided hypothesis search over source code</li>
-            <li>Replay-based verification against vulnerable and fixed builds</li>
-          </ul>
-        </div>
         <div class="cap">
           <div class="tag">Protect</div>
           <h3>AI firewall and guardrails</h3>
@@ -245,6 +235,16 @@
           </ul>
         </div>
         <div class="cap">
+          <div class="tag">Detect</div>
+          <h3>AI-driven vulnerability discovery</h3>
+          <p>LLM coding agents that find, prove and verify vulnerabilities in large codebases.</p>
+          <ul class="ticks">
+            <li>Zero-days found in Linux and A10's ADC codebase</li>
+            <li>MCTS-guided hypothesis search over source code</li>
+            <li>Replay-based verification against vulnerable and fixed builds</li>
+          </ul>
+        </div>
+        <div class="cap">
           <div class="tag">Evaluate</div>
           <h3>Red-teaming and benchmarks</h3>
           <p>Measuring whether models and defenses actually hold up.</p>
@@ -264,31 +264,9 @@
         <div class="label">Selected work</div>
         <div>
           <h2>What I've built</h2>
-          <p>Three systems in production or active use at A10 Networks.</p>
+          <p>Three systems I built at A10 Networks, from production AI security to AI-driven vulnerability research.</p>
         </div>
       </div>
-
-      <article class="project">
-        <div class="side">
-          <h3>Agentic Vulnerability Discovery Platform</h3>
-          <p class="role">Technical lead · team of 10</p>
-          <div class="stack">LLM coding agents · MCTS / UCT · tree-sitter · Joern · gVisor sandboxes · ASan · CyberGym</div>
-        </div>
-        <div class="main">
-          <p>A harness that works across repositories, languages and CWEs. Given a source snapshot and a build, it maps reachable code, lets LLM agents form and test vulnerability hypotheses in isolated sandboxes, and publishes only findings that have been independently verified.</p>
-          <ul class="ticks">
-            <li>Designed the MCTS-style search over vulnerability hypotheses, with persistent memory across agent handoffs and rewards based only on observed evidence.</li>
-            <li>Replaced a C/C++-only Joern pipeline with cross-language tree-sitter reachability.</li>
-            <li>Set the evidence bar: a proof of concept must replay twice beside a benign control, and reproduce on the vulnerable build but not the fixed one. Crash-only or model-only claims are rejected.</li>
-            <li>Specified offline, network-isolated sandboxes (internal service, Modal on gVisor, Vercel) with run budgets and certified builds.</li>
-          </ul>
-          <div class="results">
-            <div><div class="v">Zero-days</div><div class="k">in Linux and A10's ADC codebase</div></div>
-            <div><div class="v">Verified only</div><div class="k">no crash-only or model-only findings</div></div>
-            <div><div class="v">Next</div><div class="k">training CVE-detection models on verified trajectories</div></div>
-          </div>
-        </div>
-      </article>
 
       <article class="project">
         <div class="side">
@@ -328,6 +306,28 @@
           </ul>
         </div>
       </article>
+
+      <article class="project">
+        <div class="side">
+          <h3>Agentic Vulnerability Discovery Platform</h3>
+          <p class="role">Design lead</p>
+          <div class="stack">LLM coding agents · MCTS / UCT · tree-sitter · Joern · gVisor sandboxes · ASan · CyberGym</div>
+        </div>
+        <div class="main">
+          <p>A harness that works across repositories, languages and CWEs. Given a source snapshot and a build, it maps reachable code, lets LLM agents form and test vulnerability hypotheses in isolated sandboxes, and publishes only findings that have been independently verified.</p>
+          <ul class="ticks">
+            <li>Designed the MCTS-style search over vulnerability hypotheses, with persistent memory across agent handoffs and rewards based only on observed evidence.</li>
+            <li>Replaced a C/C++-only Joern pipeline with cross-language tree-sitter reachability.</li>
+            <li>Set the evidence bar: a proof of concept must replay twice beside a benign control, and reproduce on the vulnerable build but not the fixed one. Crash-only or model-only claims are rejected.</li>
+            <li>Specified offline, network-isolated sandboxes (internal service, Modal on gVisor, Vercel) with run budgets and certified builds.</li>
+          </ul>
+          <div class="results">
+            <div><div class="v">Zero-days</div><div class="k">in Linux and A10's ADC codebase</div></div>
+            <div><div class="v">Verified only</div><div class="k">no crash-only or model-only findings</div></div>
+            <div><div class="v">Next</div><div class="k">training CVE-detection models on verified trajectories</div></div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -346,9 +346,9 @@
         <div>
           <h3>Staff GenAI Engineer, Security Generative AI</h3>
           <ul class="ticks">
-            <li>Technical lead for the agentic vulnerability discovery platform (team of 10).</li>
             <li>Built and shipped the AI firewall, guardrail models, AI gateway, smart router and MCP/A2A security.</li>
             <li>Owned guardrail training (fine-tuning, RL, distillation) and production inference optimization.</li>
+            <li>Led design of the agentic vulnerability discovery platform: hypothesis search, verification and sandboxing.</li>
           </ul>
         </div>
       </div>
